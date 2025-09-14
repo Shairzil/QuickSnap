@@ -37,6 +37,7 @@ namespace CardGames.GameLogic
 		public Snap ()
 		{
 			_deck = new Deck ();
+            _gameTimer = SwinGame.CreateTimer ();
 		}
 
 		/// <summary>
@@ -86,13 +87,13 @@ namespace CardGames.GameLogic
 		/// </summary>
 		public void Start()
 		{
-			if ( ! IsStarted )			// only start if not already started!
-			{
-				_started = true;
-				_deck.Shuffle ();		// Return the cards and shuffle
-
-				FlipNextCard ();		// Flip the first card...
-			}
+			if ( ! IsStarted ) // only start ...
+{
+_started = true;
+_deck.Shuffle (); // Return ...
+FlipNextCard (); // Flip ...
+_gameTimer.Start();
+}
 		}
 			
 		public void FlipNextCard()
@@ -132,18 +133,12 @@ namespace CardGames.GameLogic
 		/// </summary>
 		public void PlayerHit (int player)
 		{
-			//TODO: consider deducting score for miss hits???
-			if ( player >= 0 && player < _score.Length &&  	// its a valid player
-				 IsStarted && 								// and the game is started
-				 _topCards [0] != null && _topCards [0].Rank == _topCards [1].Rank) // and its a match
-			{
-				_score[player]++;
-				//TODO: consider playing a sound here...
-			}
-
-			// stop the game...
-			_started = false;
-		}
+if ( player >= 0 && player < _score.Length && ...)
+{ ... }
+// stop the game...
+_started = false;
+_gameTimer.Stop ();
+}
 	
 		#region Snap Game Unit Tests
 		#if DEBUG
